@@ -352,12 +352,14 @@
     .reg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .reg-card { border: 1px solid rgba(var(--border-rgb),0.08); border-radius: 2px; padding: 24px; }
     .reg-card.feat { border-color: rgba(var(--accent-rgb),0.35); background: rgba(var(--accent-rgb),0.03); position: relative; }
+    .reg-card.expired { position: relative; opacity: 0.55; }
     .reg-tag {
       position: absolute; top: 16px; right: 16px;
       font-family: 'IBM Plex Mono', monospace;
       font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
       background: var(--yellow); color: var(--dark); padding: 3px 9px; border-radius: 1px;
     }
+    .reg-card.expired .reg-tag { background: rgba(var(--text-rgb),0.15); color: rgba(var(--text-rgb),0.7); }
     .reg-period {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
@@ -667,8 +669,8 @@
 <!-- MARQUEE -->
 <div class="marquee-wrap">
   <div class="marquee-track">
-    <span class="mtext">CMU CHARITY CYCLING <span class="msep">·</span> 9TH EDITION <span class="msep">·</span> กรุงเทพฯ → เชียงใหม่ <span class="msep">·</span>  KM <span class="msep">·</span> 14–19 NOV 2026 <span class="msep">·</span> 6 DAYS <span class="msep">·</span> EARLY BIRD ฿6,000 <span class="msep">·</span> ปิดรับ 30 SEP 2026 <span class="msep">·</span></span>
-    <span class="mtext">CMU CHARITY CYCLING <span class="msep">·</span> 9TH EDITION <span class="msep">·</span> กรุงเทพฯ → เชียงใหม่ <span class="msep">·</span> 789 KM <span class="msep">·</span> 14–19 NOV 2026 <span class="msep">·</span> 6 DAYS <span class="msep">·</span> EARLY BIRD ฿6,000 <span class="msep">·</span> ปิดรับ 30 SEP 2026 <span class="msep">·</span></span>
+    <span class="mtext">CMU CHARITY CYCLING <span class="msep">·</span> 9TH EDITION <span class="msep">·</span> กรุงเทพฯ → เชียงใหม่ <span class="msep">·</span> 789 KM <span class="msep">·</span> 14–19 NOV 2026 <span class="msep">·</span> 6 DAYS <span class="msep">·</span> ค่าสมัคร ฿6,900 <span class="msep">·</span> ปิดรับ 30 SEP 2026 <span class="msep">·</span></span>
+    <span class="mtext">CMU CHARITY CYCLING <span class="msep">·</span> 9TH EDITION <span class="msep">·</span> กรุงเทพฯ → เชียงใหม่ <span class="msep">·</span> 789 KM <span class="msep">·</span> 14–19 NOV 2026 <span class="msep">·</span> 6 DAYS <span class="msep">·</span> ค่าสมัคร ฿6,900 <span class="msep">·</span> ปิดรับ 30 SEP 2026 <span class="msep">·</span></span>
   </div>
 </div>
 
@@ -684,7 +686,7 @@
     <h1 class="hero-title">ปั่น<span>เพื่อน้อง</span></h1>
     <p class="hero-sub"><b>กรุงเทพฯ → มหาวิทยาลัยเชียงใหม่</b> &nbsp;·&nbsp; ~789 กม. &nbsp;·&nbsp; 14–19 NOV 2026</p>
     <div class="hero-btns">
-      <a href="https://forms.gle/ir2cG4w7jTnj2szc9" target="_blank" class="btn-merch">สมัครเข้าร่วมปั่น<span class="btn-merch-tag">EARLY BIRD</span></a>
+      <a href="https://forms.gle/ir2cG4w7jTnj2szc9" target="_blank" class="btn-primary">สมัครเข้าร่วมปั่น · ฿6,900</a>
       <a href="order.html" class="btn-primary">สั่งเสื้อที่ระลึก</a>
     </div>
   </div>
@@ -739,21 +741,22 @@
   <div class="eyebrow">REGISTRATION</div>
   <div class="section-title">ค่าสมัครเข้าร่วม</div>
   <div class="reg-grid">
-    <div class="reg-card feat">
-      <div class="reg-tag">EARLY BIRD</div>
+    <div class="reg-card expired">
+      <div class="reg-tag">สิ้นสุดแล้ว</div>
       <div class="reg-period">1 มิ.ย. — 31 ส.ค. 2569</div>
       <div class="reg-price">฿6,000</div>
       <div class="reg-sub">ต่อคน · ประหยัด ฿900</div>
-      <a href="https://forms.gle/ir2cG4w7jTnj2szc9" target="_blank" class="reg-btn">สมัครเลย →</a>
       <div class="reg-deadline">
-        <div class="reg-dl-label">ปิดรับสมัคร</div>
-        <div class="reg-dl-date">30 SEPTEMBER 2026</div>
+        <div class="reg-dl-label">EARLY BIRD</div>
+        <div class="reg-dl-date">สิ้นสุด 31 สิงหาคม 2569</div>
       </div>
     </div>
-    <div class="reg-card">
+    <div class="reg-card feat">
+      <div class="reg-tag">ราคาปัจจุบัน</div>
       <div class="reg-period">ราคาปกติ · 1 ก.ย. เป็นต้นไป</div>
       <div class="reg-price">฿6,900</div>
       <div class="reg-sub">ต่อคน</div>
+      <a href="https://forms.gle/ir2cG4w7jTnj2szc9" target="_blank" class="reg-btn">สมัครเลย →</a>
       <div class="reg-deadline">
         <div class="reg-dl-label">ปิดรับสมัคร</div>
         <div class="reg-dl-date">30 SEPTEMBER 2026</div>
