@@ -235,7 +235,6 @@ body .nav-hamburger span { background: #fff; }
 .home .route-total-sub { color: #9a9aaa; }
 .home .route-row { margin-bottom: 8px; padding: 18px 17px; border: 1px solid var(--nx-border); border-radius: 8px; background: linear-gradient(112deg, #121225, #0b0b16); transition: border-color .25s, background .25s, transform .25s; }
 .home .route-row:hover { border-color: #5d5da8; background: #191932; transform: translateX(3px); }
-.home .route-row.last { border: 1px solid #6868b9; background: #16162d; }
 .home .day-lbl, .home .day-date, .home .route-en { color: #8585a1; }
 .home .route-city { color: #f7f7ff; font-family: 'Geist', 'IBM Plex Sans Thai', sans-serif; font-weight: 600; }
 .home .route-km, .home .route-row.last .route-km { color: #c1c1ff; font-family: 'JetBrains Mono', monospace; }
