@@ -633,6 +633,7 @@
     }
   </style>
   <link rel="stylesheet" href="redesign.css">
+  <link rel="stylesheet" href="nexus.css">
 </head>
 <body class="home">
 
@@ -677,16 +678,27 @@
 </div>
 
 <!-- HERO -->
-<section class="hero" aria-labelledby="hero-title">
-  <div class="hero-content">
-    <div class="hero-badge">CMU CHARITY CYCLING · ครั้งที่ 9</div>
-    <h1 class="hero-title" id="hero-title">ปั่นเพื่อน้อง<br><span>ไปด้วยกัน</span></h1>
-    <p class="hero-sub">จากกรุงเทพฯ ถึงเชียงใหม่ <b>789 กิโลเมตร</b> เพื่อส่งต่อโอกาสทางการศึกษาให้เด็กที่ขาดแคลน</p>
-    <div class="hero-btns">
-      <a href="https://forms.gle/ir2cG4w7jTnj2szc9" target="_blank" rel="noopener noreferrer" class="btn-primary">สมัครร่วมปั่น · ฿6,900 &nbsp;↗</a>
-      <a href="donate.html" class="btn-ghost">ร่วมบริจาค &nbsp;→</a>
+<section class="hero nexus-hero" aria-labelledby="hero-title">
+  <canvas class="nexus-field" aria-hidden="true"></canvas>
+  <div class="hero-shell">
+    <div class="hero-content">
+      <div class="hero-badge"><span class="signal-dot"></span> CMU CHARITY CYCLING 2026 · ครั้งที่ 9</div>
+      <h1 class="hero-title" id="hero-title">ปั่นเพื่อน้อง<br><span>ไปด้วยกัน</span></h1>
+      <p class="hero-sub">จากกรุงเทพฯ ถึงเชียงใหม่ <b>789 กิโลเมตร</b> เพื่อส่งต่อโอกาสทางการศึกษาให้เด็กที่ขาดแคลน</p>
+      <div class="hero-btns">
+        <a href="https://forms.gle/ir2cG4w7jTnj2szc9" target="_blank" rel="noopener noreferrer" class="btn-primary">สมัครร่วมปั่น · ฿6,900 <span aria-hidden="true">↗</span></a>
+        <a href="donate.html" class="btn-ghost">ร่วมบริจาค <span aria-hidden="true">→</span></a>
+      </div>
+      <span class="hero-note">14–19 พฤศจิกายน 2569 <span class="hero-note-divider"></span> กรุงเทพฯ → มหาวิทยาลัยเชียงใหม่</span>
     </div>
-    <span class="hero-note">14–19 พฤศจิกายน 2569 &nbsp; / &nbsp; กรุงเทพฯ → มหาวิทยาลัยเชียงใหม่</span>
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-art-grid"></div>
+      <div class="hero-art-photo"></div>
+      <div class="hero-art-orbit orbit-one"></div>
+      <div class="hero-art-orbit orbit-two"></div>
+      <div class="hero-art-top"><span class="signal-dot"></span> THE ROAD AHEAD</div>
+      <div class="hero-art-bottom"><span>BKK → CMU</span><strong>789 <small>KM</small></strong></div>
+    </div>
   </div>
 </section>
 
@@ -1090,5 +1102,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="redesign.js" defer></script>
+  <script src="nexus.js" defer></script>
 </body>
 </html>
