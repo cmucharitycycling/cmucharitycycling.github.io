@@ -486,106 +486,69 @@ body .nav-hamburger span { background: #fff; }
   .home .cta-card, .home .faq-item, .home .route-row, .riders-page .card { transition: none; }
 }
 
-/* Hero video: the poster remains part of the existing composition. */
-.hero-art-decoration { position: absolute; inset: 0; }
-.hero-art-play {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
+/* Muted video plays inside the hero without covering YouTube's player. */
+.hero-art-video {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 17px;
-  width: 100%;
-  border: 0;
-  background: transparent;
-  color: #fff;
-  cursor: pointer;
-  font-family: 'IBM Plex Sans Thai', sans-serif;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(16px, 2.2vw, 27px);
+  background: #090914;
 }
-.hero-art-play-icon {
-  display: grid;
-  place-items: center;
-  width: 82px;
-  height: 82px;
-  border: 1px solid rgba(255,255,255,.8);
-  border-radius: 50%;
-  background: rgba(10,10,25,.72);
-  box-shadow: 0 0 0 12px rgba(171,171,255,.11), 0 15px 42px rgba(0,0,0,.48);
-  backdrop-filter: blur(9px);
-  transition: transform .35s ease, background .35s ease, box-shadow .35s ease;
-}
-.hero-art-play-icon::after {
+.hero-art-video::before {
   content: '';
+  position: absolute;
+  inset: -24px;
+  background: url('images/hero-cyclists.jpg') center / cover;
+  filter: blur(28px) brightness(.27) saturate(.5);
+  pointer-events: none;
+}
+.hero-art-video::after { display: none; }
+.hero-video-top,
+.hero-video-bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #e9e9ff;
+  font: 600 11px/1.5 'JetBrains Mono', 'IBM Plex Mono', monospace;
+  letter-spacing: .07em;
+}
+.hero-video-top { justify-content: flex-start; letter-spacing: .13em; }
+.hero-video-bottom strong { margin-left: 9px; font-size: 19px; letter-spacing: -.03em; }
+.hero-video-bottom a { color: #d5d5ff; font-size: 10px; text-decoration: underline; text-underline-offset: 4px; }
+.hero-video-bottom a:hover,
+.hero-video-bottom a:focus-visible { color: #fff; }
+.hero-art-video .hero-video-screen {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid #5a5a95;
+  border-radius: 4px;
+  background: #05050b url('images/hero-cyclists.jpg') center / cover;
+  box-shadow: 0 16px 55px rgba(0,0,0,.6), 0 0 45px rgba(84,84,205,.18);
+}
+.hero-art-video iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
   display: block;
-  width: 0;
-  height: 0;
-  margin-left: 5px;
-  border-top: 11px solid transparent;
-  border-bottom: 11px solid transparent;
-  border-left: 17px solid #fff;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  transform: translate(-50%, -50%);
 }
-.hero-art-play-label {
-  font-size: 16px;
-  font-weight: 600;
-  text-shadow: 0 2px 16px #050510;
-}
-.hero-art-play:hover .hero-art-play-icon,
-.hero-art-play:focus-visible .hero-art-play-icon {
-  transform: scale(1.09);
-  background: rgba(70,70,200,.82);
-  box-shadow: 0 0 0 17px rgba(171,171,255,.15), 0 18px 50px rgba(0,0,0,.5);
-}
-.hero-art-play:focus-visible { outline: 3px solid #b3b3ff; outline-offset: -7px; }
-
-html.hero-video-open { overflow: hidden; }
-.hero-video-dialog {
-  width: min(1140px, calc(100vw - 36px));
-  max-width: none;
-  max-height: calc(100vh - 36px);
-  padding: 0;
-  overflow: auto;
-  border: 1px solid #50508b;
-  border-radius: 13px;
-  background: #0b0b16;
-  color: #fff;
-  box-shadow: 0 42px 150px rgba(0,0,0,.78), 0 0 100px rgba(70,70,200,.23);
-}
-.hero-video-dialog::backdrop { background: rgba(2,2,8,.88); backdrop-filter: blur(10px); }
-.hero-video-dialog-content { padding: clamp(12px, 2vw, 24px); }
-.hero-video-dialog-header,
-.hero-video-dialog-footer { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
-.hero-video-dialog-header { padding: 0 2px 18px; }
-.hero-video-eyebrow { color: #aaaaff; font: 600 10px/1.5 'JetBrains Mono', 'IBM Plex Mono', monospace; letter-spacing: .14em; }
-.hero-video-dialog h2 { margin: 4px 0 0; font: 600 clamp(19px, 3vw, 29px)/1.25 'IBM Plex Sans Thai', sans-serif; }
-.hero-video-close {
-  display: grid;
-  place-items: center;
-  flex: 0 0 auto;
-  width: 42px;
-  height: 42px;
-  border: 1px solid #555568;
-  border-radius: 50%;
-  background: #1b1b2d;
-  color: #fff;
-  font-size: 27px;
-  line-height: 1;
-  cursor: pointer;
-}
-.hero-video-close:hover,
-.hero-video-close:focus-visible { border-color: #aaaaff; background: #35356b; }
-.hero-video-stage { padding: clamp(5px, 1vw, 11px); border: 1px solid #3b3b67; border-radius: 9px; background: #030308; box-shadow: inset 0 0 0 1px rgba(255,255,255,.04); }
-.hero-video-screen { aspect-ratio: 16 / 9; background: #000; }
-.hero-video-screen iframe { display: block; width: 100%; height: 100%; border: 0; }
-.hero-video-dialog-footer { padding: 16px 2px 0; color: #aaaaba; font: 500 11px/1.5 'JetBrains Mono', 'IBM Plex Mono', monospace; letter-spacing: .03em; }
-.hero-video-dialog-footer a { color: #c7c7ff; text-decoration: underline; text-underline-offset: 3px; }
-.hero-video-dialog-footer a:hover { color: #fff; }
+.hero-art-video:not(.video-active) iframe { visibility: hidden; }
 @media (max-width: 700px) {
-  .hero-art-play-icon { width: 68px; height: 68px; }
-  .hero-video-dialog { width: calc(100vw - 16px); max-height: calc(100vh - 16px); }
-  .hero-video-dialog-footer { flex-wrap: wrap; }
+  .hero-art-video { min-height: 330px; }
+  .hero-video-bottom { font-size: 9px; }
+  .hero-video-bottom strong { font-size: 14px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .hero-art-play-icon { transition: none; }
+@media (max-width: 430px) {
+  .hero-art-video { min-height: 285px; }
 }

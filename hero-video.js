@@ -1,26 +1,40 @@
 (() => {
-  const trigger = document.getElementById('hero-video-open');
-  const dialog = document.getElementById('hero-video-dialog');
-  const closeButton = document.getElementById('hero-video-close');
-  const player = document.getElementById('hero-video-player');
-  if (!trigger || !dialog || !closeButton || !player) return;
+  const card = document.getElementById('hero-art-video');
+  const player = document.getElementById('hero-video-background');
+  const screen = card?.querySelector('.hero-video-screen');
+  if (!card || !player || !screen) return;
 
-  const videoUrl = 'https://www.youtube-nocookie.com/embed/yvGUhCFThQE?autoplay=1&playsinline=1&rel=0';
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let mostlyVisible = false;
 
-  trigger.addEventListener('click', () => {
-    dialog.showModal();
-    document.documentElement.classList.add('hero-video-open');
-    player.src = videoUrl;
-    closeButton.focus();
-  });
+  function coverScreen() {
+    const { width, height } = screen.getBoundingClientRect();
+    if (!width || !height) return;
+    player.style.width = `${Math.ceil(Math.max(width, height * 16 / 9))}px`;
+    player.style.height = `${Math.ceil(Math.max(height, width * 9 / 16))}px`;
+  }
 
-  closeButton.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) dialog.close();
-  });
-  dialog.addEventListener('close', () => {
-    player.removeAttribute('src');
-    document.documentElement.classList.remove('hero-video-open');
-    trigger.focus({ preventScroll: true });
-  });
+  coverScreen();
+  new ResizeObserver(coverScreen).observe(screen);
+
+  function syncPlayback() {
+    if (mostlyVisible && !document.hidden && !reducedMotion.matches) {
+      if (!player.getAttribute('src')) {
+        player.src = player.dataset.src;
+        card.classList.add('video-active');
+      }
+    } else if (player.getAttribute('src')) {
+      player.removeAttribute('src');
+      card.classList.remove('video-active');
+    }
+  }
+
+  const observer = new IntersectionObserver(([entry]) => {
+    mostlyVisible = entry.intersectionRatio >= 0.5;
+    syncPlayback();
+  }, { threshold: [0, 0.5, 1] });
+
+  observer.observe(card);
+  document.addEventListener('visibilitychange', syncPlayback);
+  reducedMotion.addEventListener('change', syncPlayback);
 })();
