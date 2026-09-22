@@ -633,7 +633,7 @@
     }
   </style>
   <link rel="stylesheet" href="redesign.css">
-  <link rel="stylesheet" href="nexus.css">
+  <link rel="stylesheet" href="nexus.css?v=20260922b">
 </head>
 <body class="home">
 
@@ -1045,12 +1045,12 @@
     { lbl:'DAY 3', date:'MON 16 NOV', th:'นครสวรรค์ → กำแพงเพชร',   en:'Nakhon Sawan – Kamphaeng Phet',  km:121 },
     { lbl:'DAY 4', date:'TUE 17 NOV', th:'กำแพงเพชร → ตาก',         en:'Kamphaeng Phet – Tak',           km:134 },
     { lbl:'DAY 5', date:'WED 18 NOV', th:'ตาก → ลำปาง',             en:'Tak – Lampang',                  km:120 },
-    { lbl:'DAY 6', date:'THU 19 NOV', th:'ลำปาง → เชียงใหม่',       en:'Lampang – Chiang Mai University', km:116, finish:true },
+    { lbl:'DAY 6', date:'THU 19 NOV', th:'ลำปาง → เชียงใหม่',       en:'Lampang – Chiang Mai University', km:116 },
   ];
   var wrap = document.getElementById('route-rows');
   DAYS.forEach(function(d) {
     var r = document.createElement('div');
-    r.className = 'route-row' + (d.finish ? ' last' : '');
+    r.className = 'route-row';
     r.innerHTML =
       '<div><div class="day-lbl">' + d.lbl + '</div><div class="day-date">' + d.date + '</div></div>' +
       '<div><div class="route-city">' + d.th + '</div><div class="route-en">' + d.en + '</div></div>' +
