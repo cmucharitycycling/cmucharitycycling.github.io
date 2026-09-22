@@ -633,7 +633,7 @@
     }
   </style>
   <link rel="stylesheet" href="redesign.css">
-  <link rel="stylesheet" href="nexus.css?v=20260922b">
+  <link rel="stylesheet" href="nexus.css?v=20260922c">
 </head>
 <body class="home">
 
@@ -691,16 +691,43 @@
       </div>
       <span class="hero-note">14–19 พฤศจิกายน 2569 <span class="hero-note-divider"></span> กรุงเทพฯ → มหาวิทยาลัยเชียงใหม่</span>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="hero-art-grid"></div>
-      <div class="hero-art-photo"></div>
-      <div class="hero-art-orbit orbit-one"></div>
-      <div class="hero-art-orbit orbit-two"></div>
-      <div class="hero-art-top"><span class="signal-dot"></span> THE ROAD AHEAD</div>
-      <div class="hero-art-bottom"><span>BKK → CMU</span><strong>789 <small>KM</small></strong></div>
+    <div class="hero-art">
+      <div class="hero-art-decoration" aria-hidden="true">
+        <div class="hero-art-grid"></div>
+        <div class="hero-art-photo"></div>
+        <div class="hero-art-orbit orbit-one"></div>
+        <div class="hero-art-orbit orbit-two"></div>
+        <div class="hero-art-top"><span class="signal-dot"></span> THE ROAD AHEAD</div>
+        <div class="hero-art-bottom"><span>BKK → CMU</span><strong>789 <small>KM</small></strong></div>
+      </div>
+      <button class="hero-art-play" id="hero-video-open" type="button" aria-haspopup="dialog" aria-controls="hero-video-dialog" aria-label="ชมวิดีโอบรรยากาศ CMU Charity Cycling">
+        <span class="hero-art-play-icon" aria-hidden="true"></span>
+        <span class="hero-art-play-label">ชมวิดีโอบรรยากาศ</span>
+      </button>
     </div>
   </div>
 </section>
+
+<dialog class="hero-video-dialog" id="hero-video-dialog" aria-labelledby="hero-video-title">
+  <div class="hero-video-dialog-content">
+    <div class="hero-video-dialog-header">
+      <div>
+        <span class="hero-video-eyebrow">CMU CHARITY CYCLING</span>
+        <h2 id="hero-video-title">ปั่นเพื่อน้อง ไปด้วยกัน</h2>
+      </div>
+      <button class="hero-video-close" id="hero-video-close" type="button" aria-label="ปิดวิดีโอ">×</button>
+    </div>
+    <div class="hero-video-stage">
+      <div class="hero-video-screen">
+        <iframe id="hero-video-player" title="วิดีโอ CMU Charity Cycling บน YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+    </div>
+    <div class="hero-video-dialog-footer">
+      <span>กรุงเทพฯ → เชียงใหม่ · 789 KM</span>
+      <a href="https://www.youtube.com/watch?v=yvGUhCFThQE" target="_blank" rel="noopener noreferrer">เปิดใน YouTube ↗</a>
+    </div>
+  </div>
+</dialog>
 
 <!-- STAT ROW -->
 <div class="stat-row fade-in">
@@ -1103,5 +1130,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="redesign.js" defer></script>
   <script src="nexus.js" defer></script>
+  <script src="hero-video.js" defer></script>
 </body>
 </html>
