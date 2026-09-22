@@ -115,8 +115,9 @@
       .day-tab { padding: 8px 12px; font-size: 11px; }
     }
   </style>
+  <link rel="stylesheet" href="redesign.css">
 </head>
-<body>
+<body class="interior route-page">
 
 <nav>
   <a href="index.html" class="nav-logo">
@@ -129,7 +130,7 @@
     <li><a href="status.html">เช็คสถานะสั่งซื้อ</a></li>
     <li><a href="riders.html">ทะเบียนนักปั่น</a></li>
     <li><a href="donate.html">บริจาค</a></li>
-    <li><a href="https://forms.gle/ir2cG4w7jTnj2szc9" target="_blank" class="nav-cta">สมัคร →</a></li>
+    <li><a href="https://forms.gle/ir2cG4w7jTnj2szc9" target="_blank" rel="noopener noreferrer" class="nav-cta">สมัคร →</a></li>
   </ul>
   <button class="nav-hamburger" id="hamburger" onclick="toggleMenu()" aria-label="เมนู">
     <span></span><span></span><span></span>
@@ -144,7 +145,7 @@
     <li><a href="riders.html" onclick="closeMenu()">ทะเบียนนักปั่น</a></li>
     <li><a href="donate.html" onclick="closeMenu()">บริจาค</a></li>
   </ul>
-  <a href="https://forms.gle/ir2cG4w7jTnj2szc9" target="_blank" class="nav-cta-mobile">สมัครเข้าร่วม →</a>
+  <a href="https://forms.gle/ir2cG4w7jTnj2szc9" target="_blank" rel="noopener noreferrer" class="nav-cta-mobile">สมัครเข้าร่วม →</a>
 </div>
 
 <div class="page-header">
@@ -357,6 +358,17 @@
       document.querySelectorAll('.day-panel').forEach(function(p){ p.classList.remove('active'); });
       document.getElementById('panel-'+day).classList.add('active');
     });
+  });
+
+  document.querySelectorAll('.map-wrap iframe').forEach(function(frame, index) {
+    frame.title = 'แผนที่เส้นทางวันที่ ' + (index + 1);
+    var link = document.createElement('a');
+    link.className = 'map-open-link';
+    link.href = frame.src;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'เปิดแผนที่ในหน้าต่างใหม่ ↗';
+    frame.parentElement.appendChild(link);
   });
 </script>
 </body>

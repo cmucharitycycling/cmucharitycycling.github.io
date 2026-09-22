@@ -632,8 +632,9 @@
       footer { padding: 32px 20px; flex-direction: column; align-items: flex-start; }
     }
   </style>
+  <link rel="stylesheet" href="redesign.css">
 </head>
-<body>
+<body class="home">
 
 <!-- NAV -->
 <nav>
@@ -647,7 +648,7 @@
     <li><a href="status.html">เช็คสถานะสั่งซื้อ</a></li>
     <li><a href="riders.html">ทะเบียนนักปั่น</a></li>
     <li><a href="donate.html">บริจาค</a></li>
-    <li><a href="https://forms.gle/ir2cG4w7jTnj2szc9" target="_blank" class="nav-cta">สมัคร →</a></li>
+    <li><a href="https://forms.gle/ir2cG4w7jTnj2szc9" target="_blank" rel="noopener noreferrer" class="nav-cta">สมัคร →</a></li>
   </ul>
   <button class="nav-hamburger" id="hamburger" onclick="toggleMenu()" aria-label="เมนู">
     <span></span><span></span><span></span>
@@ -663,9 +664,10 @@
     <li><a href="riders.html" onclick="closeMenu()">ทะเบียนนักปั่น</a></li>
     <li><a href="donate.html" onclick="closeMenu()">บริจาค</a></li>
   </ul>
-  <a href="https://forms.gle/ir2cG4w7jTnj2szc9" target="_blank" class="nav-cta-mobile">สมัครเข้าร่วมปั่น →</a>
+  <a href="https://forms.gle/ir2cG4w7jTnj2szc9" target="_blank" rel="noopener noreferrer" class="nav-cta-mobile">สมัครเข้าร่วมปั่น →</a>
 </div>
 
+<main>
 <!-- MARQUEE -->
 <div class="marquee-wrap">
   <div class="marquee-track">
@@ -675,20 +677,16 @@
 </div>
 
 <!-- HERO -->
-<section class="hero">
-  <div class="hero-video-wrap">
-    <iframe src="https://www.youtube.com/embed/yvGUhCFThQE?autoplay=1&mute=1&loop=1&playlist=yvGUhCFThQE&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1"
-      title="CMU Charity Cycling — วิดีโอบรรยากาศงานปั่นเพื่อน้อง" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-  </div>
-  <div class="hero-overlay"></div>
+<section class="hero" aria-labelledby="hero-title">
   <div class="hero-content">
-    <div class="hero-badge">9th Edition · พฤศจิกายน 2569</div>
-    <h1 class="hero-title">ปั่น<span>เพื่อน้อง</span></h1>
-    <p class="hero-sub"><b>กรุงเทพฯ → มหาวิทยาลัยเชียงใหม่</b> &nbsp;·&nbsp; ~789 กม. &nbsp;·&nbsp; 14–19 NOV 2026</p>
+    <div class="hero-badge">CMU CHARITY CYCLING · ครั้งที่ 9</div>
+    <h1 class="hero-title" id="hero-title">ปั่นเพื่อน้อง<br><span>ไปด้วยกัน</span></h1>
+    <p class="hero-sub">จากกรุงเทพฯ ถึงเชียงใหม่ <b>789 กิโลเมตร</b> เพื่อส่งต่อโอกาสทางการศึกษาให้เด็กที่ขาดแคลน</p>
     <div class="hero-btns">
-      <a href="https://forms.gle/ir2cG4w7jTnj2szc9" target="_blank" class="btn-primary">สมัครเข้าร่วมปั่น · ฿6,900</a>
-      <a href="order.html" class="btn-primary">สั่งเสื้อที่ระลึก</a>
+      <a href="https://forms.gle/ir2cG4w7jTnj2szc9" target="_blank" rel="noopener noreferrer" class="btn-primary">สมัครร่วมปั่น · ฿6,900 &nbsp;↗</a>
+      <a href="donate.html" class="btn-ghost">ร่วมบริจาค &nbsp;→</a>
     </div>
+    <span class="hero-note">14–19 พฤศจิกายน 2569 &nbsp; / &nbsp; กรุงเทพฯ → มหาวิทยาลัยเชียงใหม่</span>
   </div>
 </section>
 
@@ -718,27 +716,30 @@
 </div>
 
 <!-- ROUTE -->
-<section class="section-wrap fade-in" id="route">
-  <div class="eyebrow">ROUTE DATA</div>
-  <div class="route-head">
-    <div class="route-headline">6 DAYS<br>OF ROAD</div>
-    <div>
-      <div class="route-total-num">789</div>
-      <div class="route-total-sub">KM รวมทั้งหมด</div>
+<section class="section-wrap route-section fade-in" id="route">
+  <div class="route-layout">
+    <div class="route-intro">
+      <div class="eyebrow">จากกรุงเทพฯ สู่เชียงใหม่</div>
+      <div class="route-head">
+        <h2 class="route-headline">6 วัน<br>บนเส้นทาง</h2>
+        <p class="route-intro-copy">การเดินทางไกลที่พาเราเข้าใกล้โอกาสของน้อง ๆ มากขึ้นในทุกกิโลเมตร</p>
+        <div class="route-total-num">789</div>
+        <div class="route-total-sub">กิโลเมตรตลอดการเดินทาง</div>
+      </div>
+    </div>
+    <div class="route-detail">
+      <div id="route-rows"></div>
+      <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+      <div class="prog-labels"><span class="prog-label">กรุงเทพฯ</span><span class="prog-label">มหาวิทยาลัยเชียงใหม่</span></div>
+      <a href="route.html" class="route-link">ดูแผนที่และจุดพักแต่ละวัน &nbsp;→</a>
     </div>
   </div>
-  <div id="route-rows"></div>
-  <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
-  <div class="prog-labels">
-    <span class="prog-label">BKK</span>
-    <span class="prog-label">FINISH · CMU</span>
-  </div>
-  <a href="route.html" style="display:inline-flex;align-items:center;gap:8px;margin-top:24px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--dark);background:var(--yellow);padding:11px 22px;border-radius:2px;text-decoration:none;transition:background 0.15s;" onmouseover="this.style.background='var(--yellow2)'" onmouseout="this.style.background='var(--yellow)'">ดูแผนที่และจุดพักแต่ละวัน →</a>
 </section>
 
 <!-- REGISTRATION -->
-<section class="section-wrap fade-in">
-  <div class="eyebrow">REGISTRATION</div>
+<section class="section-wrap fade-in registration-section">
+  <div class="section-inner">
+  <div class="eyebrow">ร่วมเดินทาง</div>
   <div class="section-title">ค่าสมัครเข้าร่วม</div>
   <div class="reg-grid">
     <div class="reg-card expired">
@@ -756,7 +757,7 @@
       <div class="reg-period">ราคาปกติ · 1 ก.ย. เป็นต้นไป</div>
       <div class="reg-price">฿6,900</div>
       <div class="reg-sub">ต่อคน</div>
-      <a href="https://forms.gle/ir2cG4w7jTnj2szc9" target="_blank" class="reg-btn">สมัครเลย →</a>
+      <a href="https://forms.gle/ir2cG4w7jTnj2szc9" target="_blank" rel="noopener noreferrer" class="reg-btn">สมัครเลย →</a>
       <div class="reg-deadline">
         <div class="reg-dl-label">ปิดรับสมัคร</div>
         <div class="reg-dl-date">30 SEPTEMBER 2026</div>
@@ -773,11 +774,13 @@
       </div>
     </div>
   </div>
+  </div>
 </section>
 
 <!-- FAQ -->
-<section class="section-wrap fade-in">
-  <div class="eyebrow">FIELD BRIEF</div>
+<section class="section-wrap fade-in faq-section">
+  <div class="section-inner">
+  <div class="eyebrow">เตรียมตัวก่อนออกเดินทาง</div>
   <div class="section-title">ก่อนสมัคร</div>
   <div class="faq-grid">
     <div class="faq-item">
@@ -798,18 +801,20 @@
     </div>
     <div class="faq-item">
       <div class="faq-q">หลังสมัคร / NEXT STEP</div>
-      <div class="faq-a">เมื่อสมัครและชำระเงินเรียบร้อย <strong><a href="https://line.me/R/ti/g/btYTLg3fnb" target="_blank" style="color:var(--yellow);text-decoration:underline;">เข้ากลุ่ม Line รวมนักปั่น</a></strong> เพื่อรับข่าวสาร ตารางซ้อม และรายละเอียดการเดินทางทั้งหมด</div>
+      <div class="faq-a">เมื่อสมัครและชำระเงินเรียบร้อย <strong><a href="https://line.me/R/ti/g/btYTLg3fnb" target="_blank" rel="noopener noreferrer" style="color:var(--yellow);text-decoration:underline;">เข้ากลุ่ม Line รวมนักปั่น</a></strong> เพื่อรับข่าวสาร ตารางซ้อม และรายละเอียดการเดินทางทั้งหมด</div>
     </div>
     <div class="faq-item">
   <div class="faq-q">สอบถามเพิ่มเติม / CONTACT</div>
-  <div class="faq-a">ทักสอบถามได้ทาง <strong><a href="https://lin.ee/pDquVHy" target="_blank" style="color:var(--yellow);text-decoration:underline;">Line OA</a></strong> หรือ <strong><a href="https://www.facebook.com/CMUCYCLING3/" target="_blank" style="color:var(--yellow);text-decoration:underline;">Facebook</a></strong> ของงาน ทีมงานพร้อมตอบทุกคำถามก่อนตัดสินใจสมัคร</div>
+  <div class="faq-a">ทักสอบถามได้ทาง <strong><a href="https://lin.ee/pDquVHy" target="_blank" rel="noopener noreferrer" style="color:var(--yellow);text-decoration:underline;">Line OA</a></strong> หรือ <strong><a href="https://www.facebook.com/CMUCYCLING3/" target="_blank" rel="noopener noreferrer" style="color:var(--yellow);text-decoration:underline;">Facebook</a></strong> ของงาน ทีมงานพร้อมตอบทุกคำถามก่อนตัดสินใจสมัคร</div>
 </div>
+  </div>
   </div>
 </section>
 
 <!-- TESTIMONIAL -->
-<section class="section-wrap fade-in">
-  <div class="eyebrow">FIELD REPORT</div>
+<section class="section-wrap fade-in testimonial-section">
+  <div class="section-inner">
+  <div class="eyebrow">เสียงจากเส้นทาง</div>
   <div class="testi-carousel" id="testi-carousel">
     <div class="testi-track" id="testi-track">
       <div class="testi-slide">
@@ -851,6 +856,7 @@
   </div>
   <div class="testi-dots" id="testi-dots">
     <button class="testi-playpause" id="testi-playpause" aria-label="หยุด/เล่นอัตโนมัติ">❚❚</button>
+  </div>
   </div>
 </section>
 
@@ -901,28 +907,30 @@
 </script>
 
 <!-- CTA -->
-<section class="section-wrap fade-in">
-  <div class="eyebrow">JOIN</div>
+<section class="section-wrap fade-in participate-section">
+  <div class="section-inner">
+  <div class="eyebrow">ร่วมสร้างโอกาส</div>
   <div class="section-title">เข้าร่วมกับเรา</div>
   <div class="cta-strip">
-    <a href="https://forms.gle/ir2cG4w7jTnj2szc9" target="_blank" class="cta-card">
-      <div class="cta-tag">REGISTER</div>
+    <a href="https://forms.gle/ir2cG4w7jTnj2szc9" target="_blank" rel="noopener noreferrer" class="cta-card">
+      <div class="cta-tag">ร่วมปั่น</div>
       <div class="cta-title">สมัครปั่น</div>
       <div class="cta-desc">เข้าร่วมทีมนักปั่นกว่า 60 คน ในการเดินทาง 789 กม. จากกรุงเทพฯ สู่เชียงใหม่</div>
       <span class="cta-arrow">→</span>
     </a>
     <a href="donate.html" class="cta-card">
-      <div class="cta-tag">DONATE</div>
+      <div class="cta-tag">ร่วมบริจาค</div>
       <div class="cta-title">บริจาค</div>
       <div class="cta-desc">ร่วมระดมทุนเพื่อมอบโอกาสทางการศึกษาให้กับเด็กนักเรียนที่ขาดแคลน</div>
       <span class="cta-arrow">→</span>
     </a>
     <a href="order.html" class="cta-card">
-      <div class="cta-tag">MERCH</div>
+      <div class="cta-tag">ของที่ระลึก</div>
       <div class="cta-title">ของที่ระลึก</div>
       <div class="cta-desc">สั่งซื้อเสื้อและของที่ระลึกจากงานปั่นครั้งที่ 9</div>
       <span class="cta-arrow">→</span>
     </a>
+  </div>
   </div>
 </section>
 
@@ -944,8 +952,9 @@
 
 
 <!-- ABOUT -->
-<section class="section-wrap fade-in">
-  <div class="eyebrow">ABOUT</div>
+<section class="section-wrap fade-in about-section">
+  <div class="section-inner">
+  <div class="eyebrow">เบื้องหลังการเดินทาง</div>
   <div class="section-title">เกี่ยวกับงาน</div>
   <p class="about-body">
     CMU Charity Cycling คือการรวมตัวของศิษย์เก่าและมิตรสหายมหาวิทยาลัยเชียงใหม่
@@ -959,17 +968,21 @@
     <div><div class="stat-num">60+</div><div class="stat-label">นักปั่น</div></div>
     <div><div class="stat-num">9</div><div class="stat-label">ครั้ง</div></div>
   </div>
+  </div>
 </section>
 
 <!-- ORGANIZED BY -->
-<section class="section-wrap fade-in" style="padding-bottom: 44px;">
-  <div class="eyebrow">Organized By</div>
+<section class="section-wrap fade-in organizers-section" style="padding-bottom: 44px;">
+  <div class="section-inner">
+  <div class="eyebrow">จัดโดย</div>
   <div style="display:flex; align-items:center; gap:40px; flex-wrap:wrap; margin-top:8px;">
     <img src="images/logo-cmuaa.png" alt="สมาคมนักศึกษาเก่ามหาวิทยาลัยเชียงใหม่" style="height:70px; width:auto;">
     <img src="images/logo-cmuaa-bkk.png" alt="สมาคมนักศึกษาเก่ามหาวิทยาลัยเชียงใหม่ กรุงเทพ" style="height:60px; width:auto;">
   </div>
+  </div>
 </section>
 
+</main>
 <!-- FOOTER MARQUEE -->
 <div class="footer-marquee">
   <div class="marquee-track">
@@ -982,14 +995,14 @@
 <footer>
   <a href="index.html" class="footer-logo">CMU CHARITY CYCLING</a>
   <div class="footer-social">
-    <a href="https://www.facebook.com/CMUCYCLING3/" target="_blank">Facebook</a>
-    <a href="https://lin.ee/PllKgPt" target="_blank">Line OA</a>
+    <a href="https://www.facebook.com/CMUCYCLING3/" target="_blank" rel="noopener noreferrer">Facebook</a>
+    <a href="https://lin.ee/PllKgPt" target="_blank" rel="noopener noreferrer">Line OA</a>
   </div>
   <p class="footer-copy">© 2569 สมาคมนักศึกษาเก่า มหาวิทยาลัยเชียงใหม่</p>
 </footer>
 
 <!-- LINE FLOAT -->
-<a href="https://lin.ee/PllKgPt" target="_blank" class="line-float" aria-label="Line OA">
+<a href="https://lin.ee/PllKgPt" target="_blank" rel="noopener noreferrer" class="line-float" aria-label="Line OA">
   <svg width="26" height="26" viewBox="0 0 24 24" fill="white">
     <path d="M12 2C6.48 2 2 6.26 2 11.5c0 3.01 1.49 5.68 3.8 7.4L5 22l3.28-1.64C9.39 20.77 10.67 21 12 21c5.52 0 10-4.26 10-9.5S17.52 2 12 2z"/>
   </svg>
@@ -1074,5 +1087,8 @@
   }, { threshold: 0.08 });
   document.querySelectorAll('.fade-in').forEach(function(el) { obs.observe(el); });
 </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="redesign.js" defer></script>
 </body>
 </html>
