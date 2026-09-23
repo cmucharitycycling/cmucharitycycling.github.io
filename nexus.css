@@ -100,28 +100,27 @@ body .nav-hamburger span { background: #fff; }
   display: block;
   min-height: 760px;
   height: auto;
-  background: radial-gradient(circle at 80% 30%, rgba(70,70,200,.16), transparent 31%), radial-gradient(circle at 29% 78%, rgba(43,43,136,.17), transparent 34%), #030308;
+  overflow: hidden;
+  background: #030308;
 }
 .home .hero.nexus-hero::before { display: none; }
 .home .hero.nexus-hero::after {
-  z-index: 0;
-  background: linear-gradient(180deg, transparent 75%, #030308 100%);
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(3,3,8,.08) 0%, rgba(3,3,8,.14) 64%, #030308 100%);
   pointer-events: none;
 }
-.nexus-field { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; opacity: .48; pointer-events: none; }
+.nexus-field { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; opacity: .3; pointer-events: none; }
 .home .hero-shell {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   width: min(100%, 1580px);
   min-height: 760px;
   margin: auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(390px, .92fr);
+  display: flex;
   align-items: center;
-  gap: clamp(34px, 5vw, 90px);
   padding: 100px clamp(24px, 5vw, 84px) 105px;
 }
-.home .hero-content { width: auto; max-width: none; margin: 0; padding: 0; }
+.home .hero-content { width: min(100%, 760px); max-width: none; margin: 0; padding: 0; }
 .home .hero-badge {
   display: inline-flex;
   align-items: center;
@@ -143,13 +142,13 @@ body .nav-hamburger span { background: #fff; }
   font-weight: 700;
   line-height: 1.09;
   letter-spacing: -.045em;
-  text-shadow: none;
+  text-shadow: 0 4px 34px rgba(0,0,0,.92);
 }
 .home .hero-title span { color: #a2a2ff; }
 .home .hero-sub {
   max-width: 545px;
   margin-bottom: 34px;
-  color: #b9b9c8;
+  color: #dedee8;
   font-family: 'Geist', 'IBM Plex Sans Thai', sans-serif;
   font-size: clamp(16px, 1.35vw, 19px);
   font-weight: 400;
@@ -168,9 +167,9 @@ body .nav-hamburger span { background: #fff; }
 }
 .home .btn-primary { background: var(--nx-primary); color: #fff; box-shadow: 0 12px 35px rgba(70,70,200,.27); }
 .home .btn-primary:hover { background: #5e5ee0; color: #fff; transform: translateY(-3px); box-shadow: 0 16px 40px rgba(70,70,200,.34); }
-.home .btn-ghost { border: 1px solid #555568; background: rgba(255,255,255,.025); color: #fff; }
+.home .btn-ghost { border: 1px solid rgba(255,255,255,.48); background: rgba(3,3,8,.38); color: #fff; backdrop-filter: blur(10px); }
 .home .btn-ghost:hover { background: #1d1d36; border-color: #8888d5; color: #fff; transform: translateY(-3px); }
-.home .hero-note { display: flex; align-items: center; flex-wrap: wrap; gap: 11px; margin-top: 34px; color: #858596; font: 500 11px/1.6 'JetBrains Mono', 'IBM Plex Mono', monospace; letter-spacing: .025em; }
+.home .hero-note { display: flex; align-items: center; flex-wrap: wrap; gap: 11px; margin-top: 34px; color: #bebecd; font: 500 11px/1.6 'JetBrains Mono', 'IBM Plex Mono', monospace; letter-spacing: .025em; text-shadow: 0 2px 18px #000; }
 .hero-note-divider { display: inline-block; width: 28px; height: 1px; background: #51516a; }
 .hero-art {
   position: relative;
@@ -486,52 +485,25 @@ body .nav-hamburger span { background: #fff; }
   .home .cta-card, .home .faq-item, .home .route-row, .riders-page .card { transition: none; }
 }
 
-/* Muted video plays inside the hero without covering YouTube's player. */
+/* Muted YouTube video fills the hero while a dark treatment keeps text legible. */
 .hero-art-video {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-  padding: clamp(16px, 2.2vw, 27px);
-  background: #090914;
-}
-.hero-art-video::before {
-  content: '';
   position: absolute;
-  inset: -24px;
-  background: url('images/hero-cyclists.jpg') center / cover;
-  filter: blur(28px) brightness(.27) saturate(.5);
+  inset: 0;
+  z-index: 0;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(rgba(3,3,8,.62), rgba(3,3,8,.82)), url('images/hero-cyclists.jpg') center / cover;
+  box-shadow: none;
   pointer-events: none;
 }
+.hero-art-video::before,
 .hero-art-video::after { display: none; }
-.hero-video-top,
-.hero-video-bottom {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  color: #e9e9ff;
-  font: 600 11px/1.5 'JetBrains Mono', 'IBM Plex Mono', monospace;
-  letter-spacing: .07em;
-}
-.hero-video-top { justify-content: flex-start; letter-spacing: .13em; }
-.hero-video-bottom strong { margin-left: 9px; font-size: 19px; letter-spacing: -.03em; }
-.hero-video-bottom a { color: #d5d5ff; font-size: 10px; text-decoration: underline; text-underline-offset: 4px; }
-.hero-video-bottom a:hover,
-.hero-video-bottom a:focus-visible { color: #fff; }
 .hero-art-video .hero-video-screen {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  flex: 1 1 auto;
-  min-height: 0;
+  position: absolute;
+  inset: 0;
   overflow: hidden;
-  border: 1px solid #5a5a95;
-  border-radius: 4px;
-  background: #05050b url('images/hero-cyclists.jpg') center / cover;
-  box-shadow: 0 16px 55px rgba(0,0,0,.6), 0 0 45px rgba(84,84,205,.18);
+  background: linear-gradient(rgba(3,3,8,.62), rgba(3,3,8,.78)), url('images/hero-cyclists.jpg') center / cover;
 }
 .hero-art-video iframe {
   position: absolute;
@@ -542,13 +514,9 @@ body .nav-hamburger span { background: #fff; }
   height: 100%;
   border: 0;
   transform: translate(-50%, -50%);
+  filter: brightness(.28) saturate(.72) contrast(1.08);
 }
 .hero-art-video:not(.video-active) iframe { visibility: hidden; }
 @media (max-width: 700px) {
-  .hero-art-video { min-height: 330px; }
-  .hero-video-bottom { font-size: 9px; }
-  .hero-video-bottom strong { font-size: 14px; }
-}
-@media (max-width: 430px) {
-  .hero-art-video { min-height: 285px; }
+  .hero-art-video iframe { filter: brightness(.22) saturate(.65) contrast(1.08); }
 }
